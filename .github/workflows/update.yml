@@ -1,0 +1,36 @@
+name: 알권리 자료 자동 갱신
+
+on:
+  schedule:
+    - cron: '37 18 * * *'   # 매일 한국시간 새벽 3시 37분
+  workflow_dispatch:         # Actions 화면에서 'Run workflow'로 바로 실행 가능
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: 국회 자료 받아 갱신
+        env:
+          ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
+        run: python scripts/update.py
+      - name: 바뀐 자료 저장
+        run: |
+          git config user.name "alkwonri-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "자료 자동 갱신 $(TZ=Asia/Seoul date +%Y.%m.%d)"
+          git push
