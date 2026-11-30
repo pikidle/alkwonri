@@ -190,7 +190,7 @@ def main():
         print('   사진 단계 건너뜀', e)
         keep = {m['id'] for m in new_list}
     for f in os.listdir(P('photos')):   # 그만둔 의원 사진만 삭제 (직접 올린 대통령·단체장 등 사진은 유지)
-        if f.endswith('.jpg') and f[:-4] in old and f[:-4] not in keep: os.remove(P('photos', f))
+        if f.endswith('.jpg') and f[:-4] in old and f[:-4] not in by_id: os.remove(P('photos', f))
     have = sorted(f[:-4] for f in os.listdir(P('photos')) if f.endswith('.jpg'))
     print(f'   사진 {len(have)}명 (직접 올린 사진 포함)')
     # ── 5. 저장 ─────────────────────────────
