@@ -2,7 +2,7 @@ name: 알권리 자료 자동 갱신
 
 on:
   schedule:
-    - cron: '37 18 * * *'   # 매일 한국시간 새벽 3시 37분
+    - cron: '37 */6 * * *'   # 매일 한국시간 새벽 3시 37분
   workflow_dispatch:         # Actions 화면에서 'Run workflow'로 바로 실행 가능
 
 permissions:
